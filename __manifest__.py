@@ -2,13 +2,13 @@
 # -*- encoding: utf-8 -*-
 {
     'name': 'Asterisk Plus',
-    'live_test_url': 'https://pbx-demo-18.oduist.com/',
+    'live_test_url': 'https://miratel.me/',
     'author': 'Oduist',
     'price': 0,
     'version': '4.0.1',
     'currency': 'EUR',
     'maintainer': 'Oduist',
-    'support': 'support@oduist.com',
+    'support': 'info@miratel.me',
     'license': 'Other proprietary',
     'category': 'Phone',
     'summary': 'Asterisk plus Odoo',
