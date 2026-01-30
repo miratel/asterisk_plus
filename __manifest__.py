@@ -3,11 +3,11 @@
 {
     'name': 'Asterisk Plus',
     'live_test_url': 'https://miratel.me/',
-    'author': 'Oduist',
+    'author': 'MiraTel',
     'price': 0,
     'version': '4.0.1',
     'currency': 'EUR',
-    'maintainer': 'Oduist',
+    'maintainer': 'MiraTel',
     'support': 'info@miratel.me',
     'license': 'Other proprietary',
     'category': 'Phone',
