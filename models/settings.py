@@ -24,7 +24,7 @@ RECORDING_ACCESS_SELECTION = [
     ('s3', 'S3 Storage link'),
 ]
 
-PREPAID_PAYMENT_URL = 'https://buy.stripe.com/aEU01VaER5D15lC4gj'
+PREPAID_PAYMENT_URL = ''
 # Starting from Odoo 12.0 there is admin user with ID 2.
 ADMIN_USER_ID = 1 if release.version_info[0] <= 11 else 2
 
@@ -226,7 +226,7 @@ class Settings(models.Model):
 
     def make_api_request(self, path, method, data={}, headers={}, raise_on_error=False):
         url = self.env['ir.config_parameter'].get_param(
-            'asterisk_plus.registration_url', 'https://api1.oduist.com/instance/')
+            'asterisk_plus.registration_url', '')
         if not url.endswith('/'):
             url = '{}/'.format(url)
         res = None
@@ -336,12 +336,12 @@ class Settings(models.Model):
         if not api_url:
             # Set default value
             self.env['ir.config_parameter'].set_param(
-                'asterisk_plus.api_url', 'https://api1.oduist.com')
+                'asterisk_plus.api_url', '')
         api_fallback_url = self.get_param('api_fallback_url')
         if not api_fallback_url:
             # Set default value
             self.env['ir.config_parameter'].set_param(
-                'asterisk_plus.api_fallback_url', 'https://api2.oduist.com/')
+                'asterisk_plus.api_fallback_url', '')
         installation_date = self.env['ir.config_parameter'].sudo().get_param('asterisk_plus.installation_date')
         if not installation_date:
             installation_date = fields.Datetime.now()
