@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+	<t t-name="kpicard" owl="1">
+		<div class="stat-card" t-attf-style="border-bottom: 4px solid; color:{{props.color}}">
+			<div class="stat-icon">
+				<i t-attf-class="fa fa-{{ props.icon }}" t-attf-style="color:{{props.color}}"/>
+			</div>
+			<h3 t-esc="props.name"/>
+			<p t-esc="props.number" t-attf-style="color:{{props.color}} "/>
+		</div>
+	</t>
+</templates>

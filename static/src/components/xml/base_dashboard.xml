@@ -1,0 +1,6 @@
+<templates>
+    <t t-name="asterisk_plus.BaseDashboard" owl="1">
+        <!-- Common dashboard elements will go here -->
+        <t t-call="{{ template }}"/>
+    </t>
+</templates>

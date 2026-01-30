@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<data>
+        <record id="action_owl_asterisk_dashboard" model="ir.actions.client">
+            <field name="name">Call Center Dashboard</field>
+            <field name="tag">cc_dashboard</field>
+        </record>
+		
+		<record id="action_owl_admin_asterisk_dashboard" model="ir.actions.client">
+            <field name="name">Call Center Admin Dashboard</field>
+            <field name="tag">admin_dashboard</field>
+        </record>
+		<record id="action_owl_agent_asterisk_dashboard" model="ir.actions.client">
+            <field name="name">Call Center Agent Dashboard</field>
+            <field name="tag">agent_dashboard</field>
+        </record>
+		<record id="action_owl_user_asterisk_dashboard" model="ir.actions.client">
+            <field name="name">Call Center User Dashboard</field>
+            <field name="tag">user_dashboard</field>
+        </record>
+		<record id="action_owl_wallboard_asterisk_dashboard" model="ir.actions.client">
+            <field name="name">Call Center WallBoard</field>
+            <field name="tag">wallboard_dashboard</field>
+        </record>
+       
+    </data>
+
+	
+	<record id="dashboard_block_action" model="ir.actions.act_window">
+		<field name="name">Dashboard Block</field>
+		<field name="res_model">asterisk_plus.dashboard</field>
+		<field name="view_mode">tree,form</field>
+		
+		<field name="domain">[]</field>
+	</record>
+	<menuitem id="asterisk_dashboard_menu" name="Dashboard"
+        sequence="10" parent="asterisk_top_menu"/>
+		
+	<menuitem id="asterisk_plus_dashboard_menu"
+            sequence="100"
+            parent="asterisk_plus.asterisk_dashboard_menu"
+            name="Block Setting"
+            action="dashboard_block_action"/>
+	
+	  <menuitem name="Agent Dashboard" id="menu_owl_admin_dashboard" sequence="10" parent="asterisk_dashboard_menu" action="action_owl_admin_asterisk_dashboard"/>
+	  <!-- <menuitem name="Agent Dashboard" id="menu_owl_agent_dashboard" sequence="20" parent="asterisk_dashboard_menu" action="action_owl_agent_asterisk_dashboard"/> -->
+<!--	  <menuitem name="User Dashboard" id="menu_owl_user_dashboard" sequence="30" parent="asterisk_dashboard_menu" action="action_owl_user_asterisk_dashboard"/>-->
+	  <menuitem name="Wall Board" id="menu_owl_wallboard_dashboard" sequence="40" parent="asterisk_dashboard_menu" action="action_owl_wallboard_asterisk_dashboard"/>
+	<record id="asterisk_plus_dashboard_list" model="ir.ui.view">
+      <field name="name">asterisk_plus_dashboard_list</field>
+      <field name="model">asterisk_plus.dashboard</field>
+      <field name="arch" type="xml">
+          <tree> 
+				<field name="sequence" widget="handle"/>
+				<field name="name"/>
+                <field name="model_id"/>
+                <field name="type"/>
+				 <field name="graph_type"/>
+				 <field name="is_active"/>
+				
+            </tree>
+      </field>
+    </record>
+	<record id="asterisk_plus_dashboard_form" model="ir.ui.view">
+        <field name="name">asterisk_plus_dashboard_form</field>
+        <field name="model">asterisk_plus.dashboard</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <div>
+                                <field name="name" class="oe_inline" style="font-size: 30px;" placeholder="Block Name" required="1"/>
+                            </div>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="model_id" attrs="{'required':[('edit_mode','=', True)]}" options="{'no_create_edit': True, 'no_create': True,}"/>
+                           
+                            <field name="model_name" invisible="1"/>
+                            <field name="edit_mode" invisible="1"/>
+                            <field name="operation" attrs="{'required':[('edit_mode','=', True)]}"/>
+                            <field name="measured_field_id" required="1" domain="[('model_id','=',model_id), ('ttype','in',['float','integer','monetary']), ('store', '=', True)]" attrs="{'required':[('edit_mode','=', True)]}" options="{'no_create_edit': True, 'no_create': True,}"/>
+                            <field name="filter" widget="domain" options="{'model': 'model_name'}"/>
+							<field name="is_active"/>	   
+                        </group>
+
+                    </group>
+                    <group string="Block Information">
+                        <group>
+                            <field name="type" required="1"/>
+                            <field name="graph_type" attrs="{'invisible': [('type','not in', 'graph')]}"/>
+                            <field name="fa_icon" attrs="{'invisible': [('type','not in', 'tile')]}"/>
+                            <field name="group_by_id" attrs="{'invisible': [('type','not in', 'graph')], 'required':[('edit_mode','=', True),('type','=','graph')]}" domain="[('model_id','=',model_id), ('ttype','!=','one2many'), ('store', '=', True)]" options="{'no_create_edit': True, 'no_create': True,}"/>
+                            <field name="tile_color" attrs="{'invisible': [('type','not in', 'tile')]}" widget="color"/>
+                            <field name="val_color" attrs="{'invisible': [('type','not in', 'tile')]}" widget="color"/>
+                            <field name="text_color" attrs="{'invisible': [('type','not in', 'tile')]}" widget="color"/>
+                        </group>
+
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+	
+	
+	
+	
+	
+
+
+
+
+
+	
+
+</odoo>

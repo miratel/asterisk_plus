@@ -1,0 +1,4 @@
+humanize
+phonenumbers
+python-socketio==5.13.0
+aiohttp

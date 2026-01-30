@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+	<t t-name="agent_dashboard" owl="1">
+		<div class="o_action overflow-auto bg-muted">
+			<div class="row m-1">
+				<div class="col-lg-12 m-0 p-0">
+					<div class="row">
+						<div class="col m-0 p-0">
+							<div class="m-2 p-2 stat-card " t-attf-style="border-bottom: 4px solid; {{ state.isConnected ? 'color: green' : 'color: red' }}">
+								<div class="d-flex align-items-center justify-content-between" >
+									<div class="d-flex align-items-center justify-content-between" groups="asterisk_plus.group_asterisk_admin" style="gap: 15px;">
+										<div t-attf-class="btn {{ state.isLogin ? 'disabled' : '' }}" style="display: grid;text-align: center;" title="Log In Dashboard" t-on-click="(e) => this._onClick_login_dashboard(e)">
+											<img src="/asterisk_plus/static/description/userlogin.png" class="illustration_border" style="height: 50px;"/>
+											<div>Log In</div>
+										</div>
+										<div t-attf-class="btn {{ !state.isLogin ? 'disabled' : '' }}" style="display: grid;text-align: center;" title="Log Out Dashboard" t-on-click="(e) => this._onClick_logout_dashboard(e)">
+											<img src="/asterisk_plus/static/description/userlogout.png" class="illustration_border" style="height: 50px;"/>
+											<div>Log out</div>
+										</div>
+										<div t-attf-class="btn {{ state.isCW ? 'fa fa-toggle-on text-danger' : 'fa fa-toggle-off text-info' }} o_auth_2fa_btn" style="display: grid;text-align: center; font-size: 23px;" title="Call Waiting" t-on-click="(e) => this._onClick_set_cw(e)">
+											<div>CW</div>
+										</div>
+										<div t-attf-class="btn {{ state.isCFW ? 'fa fa-toggle-on text-danger' : 'fa fa-toggle-off text-info' }} o_auth_2fa_btn"
+											 style="display: grid;text-align: center; font-size: 23px;"
+											 t-attf-title="Call Forwarding: {{state.isCFW}}"
+											 t-on-click="(e) => this._onClick_set_cfw(e)">
+											<div>CFW</div>
+										</div>
+										<div t-attf-class="btn {{ state.isDND ? 'fa fa-toggle-on text-danger' : 'fa fa-toggle-off text-info' }} o_auth_2fa_btn" title="Do Not Disturb" style="display: grid;text-align: center; font-size: 23px;" t-on-click="(e) => this._onClick_dnd(e)">
+											<div >DND</div>
+										</div>
+										<div t-attf-class="btn {{ !state.myChannel ? 'disabled' : '' }}" style="display: grid;text-align: center;" t-on-click="(e) => this._onClick_CallBarging(e)">
+											<img src="/asterisk_plus/static/description/answer.svg" class="illustration_border" style="height: 50px;"/>
+											<div>Answer</div>
+										</div>
+										<div t-attf-class="btn {{ !state.myChannel ? 'disabled' : '' }}" style="display: grid;text-align: center;" title="Hang Up active Call" t-on-click="(e) => this._onClick_hangup(e,state.myChannel)">
+											<img src="/asterisk_plus/static/description/hangup.png" class="illustration_border" style="height: 50px;"/>
+											<div>Hangup</div>
+										</div>
+										<div t-attf-class="btn {{ !state.myChannel ? 'disabled' : '' }}" style="display: grid;text-align: center;" t-on-click="(e) => this.OpenContacts(e)">
+											<img src="/asterisk_plus/static/description/hold.jpeg" class="illustration_border" style="height: 50px;"/>
+											<div>Hold</div>
+										</div>
+										<div t-attf-class="btn {{ !state.myChannel ? 'disabled' : '' }}" style="display: grid;text-align: center;" title="Call Transfer" t-on-click="(e) => this._onClick_TransferCall(e,state.myChannel)">
+											<img src="/asterisk_plus/static/description/transfer.png" class="illustration_border" style="height: 50px;"/>
+											<div>Transfer</div>
+										</div>
+										<div t-attf-class="btn {{ !state.myChannel ? 'disabled' : '' }}" style="display: grid;text-align: center;" t-on-click="(e) => this._onClick_ParkCall(e,state.exChannel)">
+											<img src="/asterisk_plus/static/description/11.png" class="illustration_border" style="height: 50px;"/>
+											<div>Parking</div>
+										</div>
+										<div t-attf-class="btn {{ !state.exChannel ? 'disabled' : '' }}" style="display: grid;text-align: center;" t-on-click="(e) => this._onClick_UnParkCall(e,state.exChannel)">
+											<img src="/asterisk_plus/static/description/12.png" class="illustration_border" style="height: 50px;"/>
+											<div>Retrieve</div>
+										</div>
+										<div t-attf-class="btn {{ !state.myChannel ? 'disabled' : '' }}" style="display: grid;text-align: center;" t-on-click="(e) => this.OpenContacts(e)">
+											<img src="/asterisk_plus/static/description/wraoup.png" class="illustration_border" style="height: 50px;"/>
+											<div>Wrapup</div>
+										</div>
+										<t t-if="!state.isConnected">
+											<div t-attf-class="m-2 p-2 rounded bg-danger" style="z-index: 1001;">
+												<small class="text-white">
+													Disconnected
+												</small>
+											</div>
+										</t>
+									</div>
+									<div class="d-flex align-items-center justify-content-between" style="padding-right: 10px;">
+										<div class="d-flex align-items-center gap-2">
+											<div class="date-inputs d-flex align-items-center gap-2" style="width: 350px;">
+												<label for="start-date">Start:</label>
+												<input type="date" id="start-date" t-model="state.start_date"
+													   t-att-disabled="state.isLoading"
+													   class="date_filter_values o_input me-3 text-truncate"
+													   t-on-change="onChangeStartDate"/>
+												<label for="end-date">End:</label>
+												<input type="date" id="end-date" t-model="state.end_date"
+													   t-att-disabled="state.isLoading"
+													   class="date_filter_values o_input me-3 text-truncate"
+													   t-on-change="onChangeStartDate"/>
+											</div>
+											<div class="d-flex align-items-center"  title="Select Period" style="width: 150px;margin-right: 10px;">
+												<div class="w-100" >
+													<select class="date_filter_values o_input me-3 text-truncate" id="block_period"
+															t-on-change="onChangePeriod"
+															t-model="state.block_period">
+														<option value="10">Custom Range</option>
+														<option value="0">Today</option>
+														<option value="1">Yesterday</option>
+														<option value="7">Last 7 Days</option>
+														<option value="30">Last 30 Days</option>
+														<option value="90">Last 90 Days</option>
+														<option value="365">Last 365 Days</option>
+													</select>
+												</div>
+												<i class="fa fa-times btn btn-link text-muted o_side_panel_filter_icon ms-1 mt-1" title="Clear"
+												   t-if="state.block_period != 0 "
+												   t-on-click="(e) => this.clearPeriodFilter(e)"/>
+											</div>
+											<div class="cursor-pointer" style="display: grid;text-align: center;" t-on-click="(e) => this.OpenContacts(e)">
+												<img src="/asterisk_plus/static/description/contact.png" class="illustration_border" style="height: 50px;"/>
+												<div>Contact</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="row m-1">
+				<div class="col-lg-12 m-0 p-0">
+					<div class="row">
+						<div class="col m-1 p-1">
+							<div class="stats-grid">
+								<KpiCard name="'My Calls'" number="state.myCalls" color="'rgb(52, 152, 219)'" icon="'phone'"/>
+								<KpiCard name="'My Incoming'" number="state.myIncoming" color="'#e7ac3c'" icon="'times-circle'"/>
+								<KpiCard name="'My Outgoing'" number="state.myOutgoing" color="'#9b59b6'" icon="'times-circle'"/>
+								<KpiCard name="'My Answered'" number="state.myAnswered" color="'rgb(46, 204, 113)'" icon="'check-circle'"/>
+								<KpiCard name="'My Missed'" number="state.myMissed" color="'#e74c3c'" icon="'times-circle'"/>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="row m-0">
+				<div class="col-lg-4">
+					<div class="dashboard-card">
+<!--						<h2>Active Calls ( <t t-esc="state.ActiveCall.length"/> )</h2>-->
+						<h2>Active Calls</h2>
+						<div class="calls-list">
+							<t t-foreach="state.ActiveCall" t-as="block" t-key="block.channel">
+								<div key="" class="call-item" t-if="block.calleridname == state.myExtn or block.exten == state.myExtn">
+									<div class="call-info">
+										<div><t t-esc="block.calleridname"/> → <t t-esc="block.exten"/></div>
+										<div><t t-esc="block.channelstatedesc"/></div>
+										<div class="call-timer">00:00</div>
+									</div>
+									<div class="call-controls">
+										<button t-on-click="(e) => this._onClick_CallBarging(e,block)"><i class="fas fa-ear-listen"/> Spy </button>
+										<button t-on-click="(e) => this._onClick_hangup(e,block.channel)"> <i class="fas fa-comment-medical"/> Hang UP </button>
+									</div>
+								</div>
+							</t>
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-4">
+					<div class="dashboard-card">
+						<h2>SIP Peers Status ( <t t-esc="state.SipPeers.length"/> )</h2>
+						<div class="peers-grid">
+							<t t-foreach="state.SipPeers" t-as="block" t-key="block.peer">
+								<!--							 <div class="peer-status">-->
+								<div t-attf-class="peer-status {{block.status}}">
+									<span class="peer-name"><t t-esc="block.name"/></span>
+									<span class="peer-status-text"><t t-esc="block.status"/></span>
+									<span class="peer-status-text"><t t-esc="block.connectedlinenum"/></span>
+									<i t-attf-class="fa fa-{{block.statusIcon}} {{block.status}}" />
+								</div>
+							</t>
+						</div>
+					</div>
+					<!--					</div>-->
+				</div>
+				<div class="col-lg-4">
+					<div class="dashboard-card">
+						<h2>Parking Lots (<t t-esc="state.parking.length"/>)</h2>
+						<div class="peers-grid">
+							<t t-foreach="state.parking" t-as="block" t-key="block.park">
+								<div t-attf-class="{{ block.channel ? 'cursor-pointer' : '' }}  peer-status {{block.StatusText}}" t-on-click="(e) => this._onClick_UnParkCall(e,block.channel)">
+									<span class="peer-name"><t t-esc="block.park"/></span>
+									<!--									<span class="peer-status-text"><t t-esc="block.StatusText"/></span>-->
+									<span class="peer-status-text"><t t-esc="block.shortchannel"/></span>
+								</div>
+							</t>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="row m-0">
+				<div class="col-lg-12 m-0 p-0 overflow-auto">
+					<div class="shadow-sm border m-2 p-4 bg-white" >
+						<div class="d-flex justify-content-between align-items-center mb-3" >
+							<h2 class="text-primary m-0">Call History</h2>
+							<div class="d-flex align-items-center gap-3" style="width: 250px;">
+								<select class="date_filter_values o_input me-3 text-truncate"
+										t-model="state.filter_select"
+										t-att-disabled="state.isLoading"
+										t-on-change="onFilterChange">
+									<option value="0">All Calls</option>
+									<option value="incoming">Incoming</option>
+									<option value="outgoing">Outgoing</option>
+									<option value="answered">Answered</option>
+									<option value="missed">Missed</option>
+									<option value="partner">Partner</option>
+									<option value="nopartner">No Partner</option>
+									<option value="recording">Recording</option>
+									<option value="incoming_answer">Incoming Answer</option>
+									<option value="incoming_missed">Incoming Missed</option>
+									<option value="incoming_noanswer">Incoming No Answer</option>
+									<option value="incoming_busy">Incoming Busy</option>
+									<option value="incoming_failed">Incoming Failed</option>
+									<option value="incoming_partner">Incoming Partner</option>
+									<option value="incoming_nopartner">Incoming No Partner</option>
+									<option value="outgoing_answer">Outgoing Answer</option>
+									<option value="outgoing_missed">Outgoing Missed</option>
+									<option value="outgoing_noanswer">Outgoing No Answer</option>
+									<option value="outgoing_busy">Outgoing Busy</option>
+									<option value="outgoing_failed">Outgoing Failed</option>
+									<option value="outgoing_partner">Outgoing Partner</option>
+									<option value="outgoing_nopartner">Outgoing No Partner</option>
+								</select>
+								<i class="fa fa-times btn btn-link text-muted o_side_panel_filter_icon ms-1 mt-1" title="Clear"
+								   t-if="state.filter_select != 0"
+								   t-on-click="(e) => this.clearFilterSelect(e)"/>
+								<div class="bg-warning rounded fs-4 m-1 p-1">
+									<t t-esc="state.totalCallCount"/>
+								</div>
+							</div>
+						</div>
+						<t t-if="state.calls.length === 0">
+							<div class="text-center py-5">
+								<i class="fa fa-folder-open fa-3x text-muted mb-3"/>
+								<p class="text-muted">No call records found for the selected criteria</p>
+							</div>
+						</t>
+						<t t-else="">
+							<div class="table-responsive">
+								<table id="myTable" class="o_list_table table table-sm table-hover table-striped o_list_table_ungrouped  table-sticky">
+									<thead>
+										<tr style="font-size: 16px;">
+											<th>Started</th>
+											<th>D</th>
+											<th>Partner</th>
+											<th>Partner Number</th>
+											<th>Refrence</th>
+											<th>Called Number</th>
+											<th>Calling User</th>
+											<th>Answered User</th>
+											<th>Duration</th>
+											<th>Status</th>
+											<th>R</th>
+										</tr>
+									</thead>
+									<tbody style="color: #FFFFFF; font-size: 16px;">
+										<t t-foreach="state.calls" t-as="call" t-key="call.id">
+											<tr class="cursor-pointer" t-on-click="(e) => this._OpenUserCalls(e,call.id)" t-attf-style="color: {{call.direction === 'in'  ? '#0c41e5' : '#000000'}}">
+												<td><t t-esc="call.started"/></td>
+												<td><span t-attf-class="{{call.direction === 'in' ? 'fa fa-arrow-left' : 'fa fa-arrow-right'}}"/></td>
+												<td><t t-esc="call['partner'][1]"/></td>
+												<td><t t-esc="call.calling_number"/></td>
+												<td><t t-if="call.ref" t-esc="call.ref_name"/></td>
+												<td><t t-esc="call.called_number"/></td>
+												<td><t t-if="call['calling_user'][1]"  t-esc="call['calling_user'][1]"/></td>
+												<td><t t-if="call['answered_user'][1]"  t-esc="call['answered_user'][1]"/></td>
+												<td><t t-esc="call.duration_human"/></td>
+												<t t-if="call.status === 'noanswer'">
+													<td>No Answer</td></t>
+												<t t-else="not(call.status === 'noanswer)">
+													<td class="text-capitalize"><t t-esc="call.status" /></td>
+												</t>
+												<td>
+													<span  t-attf-class="{{call.recording_icon ? 'fa fa-file-sound-o' : ''}}"/>
+												</td>
+											</tr>
+										</t>
+									</tbody>
+								</table>
+								<div class="d-flex justify-content-between align-items-center mt-3">
+									<!-- Items per page selector -->
+									<div class="d-flex align-items-center">
+										<span class="me-2">Items per page:</span>
+										<select class="date_filter_values o_input me-3 text-truncate" style="width: 80px;"
+												t-model="state.itemsPerPage"
+												t-on-change="onChangeItemsPerPage">
+											<option value="10">10</option>
+											<option value="25">25</option>
+											<option value="50">50</option>
+											<option value="100">100</option>
+										</select>
+									</div>
+									<!-- Pagination info -->
+									<div class="text-muted">
+										Showing
+										<span t-esc="Math.min((state.currentPage - 1) * state.itemsPerPage + 1, state.totalCallCount)"/>
+										to
+										<span t-esc="Math.min(state.currentPage * state.itemsPerPage, state.totalCallCount)"/>
+										of
+										<span t-esc="state.totalCallCount"/>
+										entries
+									</div>
+									<!-- Pagination controls -->
+									<nav class="o_pager align-items-center d-flex gap-2">
+										<span class="o_pager_counter">
+											<span class="o_pager_value d-inline-block border-bottom border-transparent mb-n1">
+												<span t-esc="Math.min((state.currentPage - 1) * state.itemsPerPage + 1, state.totalCallCount)"/>
+												<span>-</span>
+												<span t-esc="Math.min(state.currentPage * state.itemsPerPage, state.totalCallCount)"/>
+												<span>/</span>
+												<span class="o_pager_limit" t-esc="state.totalCallCount"/>
+											</span>
+										</span>
+										<span class="btn-group" aria-atomic="true">
+											<button type="button" t-attf-class="fa fa-chevron-left btn btn-secondary o_pager_previous px-2 rounded-start {{ state.currentPage === 1 ? 'disabled' : '' }}" aria-label="Previous" data-tooltip="Previous" tabindex="-1" data-hotkey="p" t-on-click="() => this.onPageChange(state.currentPage - 1)"/>
+											<button type="button" t-attf-class="fa fa-chevron-right btn btn-secondary o_pager_next px-2 rounded-end {{ state.currentPage >= this.getTotalPages() ? 'disabled' : '' }}" aria-label="Next" data-tooltip="Next" tabindex="-1" data-hotkey="n" t-on-click="() => this.onPageChange(state.currentPage + 1)"/></span>
+									</nav>
+								</div>
+							</div>
+						</t>
+					</div>
+				</div>
+			</div>
+		</div>
+	</t>
+</templates>

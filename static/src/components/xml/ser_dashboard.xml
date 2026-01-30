@@ -1,0 +1,31 @@
+<templates>
+    <t t-name="asterisk_plus.UserDashboard" owl="1">
+        <div class="o_action_manager">
+            <div class="o_action o_content">
+                <t t-if="state.isLoading">
+                    <div class="text-center py-5">
+                        <i class="fa fa-refresh fa-spin fa-3x"/>
+                    </div>
+                </t>
+                <t t-else="">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2 t-esc="state.dashboard.name"/>
+                    </div>
+
+                    <!-- Customizable dashboard content -->
+                    <div class="row">
+                        <!-- KPI Cards -->
+                        <div class="col-md-12">
+                            <div class="stats-grid">
+                                <KpiCard name="'My Calls'" number="state.config.myCalls || 0"/>
+                                <!-- Add more KPI cards as needed -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Other dashboard sections -->
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

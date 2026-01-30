@@ -1,0 +1,102 @@
+<odoo>
+    <record model="ir.ui.view" id="call_monitoring_wizard_form">
+        <field name="name">call_monitoring_wizard_form</field>
+        <field name="model">asterisk_plus.call_monitoring_wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+<!--                    <group>-->
+<!--                        <group string="calling">-->
+<!--                            <div class="d-flex flex-row" colspan="2" cols="1">-->
+<!--                                <div class="d-flex flex-column" calspan="1" style="flex: 1">-->
+<!--                                    <field name="calling_user_img" widget="image" class="oe_avatar" style="float: left" string="Image"-->
+<!--                                           attrs="{'invisible': [('calling_user', '=', False)]}"/>-->
+<!--                                    <field name="partner_img" widget="image" class="oe_avatar" style="float: left" string="Image"-->
+<!--                                           attrs="{'invisible': [('partner', '=', False)]}"/>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                            <field name="calling_user"-->
+<!--                                   attrs="{'invisible': [('calling_user', '=', False)]}"/>-->
+<!--                            <field name="calling_number"/>-->
+<!--                            <field name="calling_name"/>-->
+<!--                            <field name="active_call_id" invisible="1"/>-->
+<!--                            <field name="ref" invisible="1"/>-->
+<!--                            <button name="execute_barging_calling_number" string="Monitoring" type="object" class="btn-warning"/>-->
+<!--                        </group>-->
+
+<!--                        <group string="called">-->
+<!--                            <div class="d-flex flex-row" colspan="2" cols="1">-->
+<!--                                <div class="d-flex flex-column" calspan="1" style="flex: 1">-->
+<!--                                    <field name="answered_user_img" widget="image" class="oe_avatar" style="float: left" string="Image"-->
+<!--                                           attrs="{'invisible': [('answered_user', '=', False)]}"/>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--&lt;!&ndash;                             <div class="d-flex flex-row" colspan="2" cols="1">&ndash;&gt;-->
+<!--&lt;!&ndash;                                <div class="d-flex flex-column" calspan="1" style="flex: 1">&ndash;&gt;-->
+<!--&lt;!&ndash;                                    <field name="partner_img" widget="image" class="oe_avatar" style="float: left" string="Image"&ndash;&gt;-->
+<!--&lt;!&ndash;                                           attrs="{'invisible': [('partner', '=', False)]}"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                                </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                            </div>&ndash;&gt;-->
+<!--                            <field name="answered_user"-->
+<!--                                   attrs="{'invisible': [('answered_user', '=', False)]}"/>-->
+<!--                            <field name="called_number"/>-->
+<!--&lt;!&ndash;                            <field name="called_users" widget="many2many_tags"&ndash;&gt;-->
+<!--&lt;!&ndash;                                   attrs="{'invisible': [('called_users', '=', [])]}"/>&ndash;&gt;-->
+<!--                            <button name="execute_barging_called_number" string="Monitoring" type="object" class="btn-warning"/>-->
+<!--                        </group>-->
+<!--                    </group>-->
+<!--                    <group>-->
+<!--                        <group>-->
+
+<!--                            <field name="partner" invisible="1"/>-->
+<!--                            <field name="spy_mode"/>-->
+<!--                        </group>-->
+
+<!--                    </group>-->
+                    <group>
+                        <group string="Monitor's Extension">
+                            <field name="my_extn" required="1"/>
+                            <field name="spy_mode"/>
+                        </group>
+                        <group string="Extension To Monitoring">
+                            <div class="dashboard-card" style="width: 400px;">
+                                <div class="calls-list">
+                                    <div class="call-item">
+                                        <div class="call-info">
+                                            <field name="calling_number"/>
+                                        </div>
+                                        <div class="call-controls">
+                                            <button name="execute_barging_calling_number" string="Monitoring" type="object"/>
+                                        </div>
+                                    </div>
+                                    <div class="call-item">
+                                        <div class="call-info">
+                                            <field name="called_number"/>
+                                        </div>
+                                        <div class="call-controls">
+                                            <button name="execute_barging_called_number" string="Monitoring" type="object"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+<!--                    <button name="submit" string="Submit" colspan="1"-->
+<!--                            type="object" default_focus="1" class="oe_highlight"/>-->
+                    <button special="cancel" string="Cancel" class="oe_link"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="call_monitoring_wizard_action">
+        <field name="name">Call Monitor</field>
+        <field name="view_mode">form</field>
+        <field name="res_model">asterisk_plus.call_monitoring_wizard</field>
+        <field name="target">new</field>
+        <field name="view_id" ref="call_monitoring_wizard_form"/>
+    </record>
+
+</odoo>

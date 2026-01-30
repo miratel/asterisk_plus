@@ -1,0 +1,45 @@
+<odoo>
+<record id="view_user_dashboard_tree" model="ir.ui.view">
+    <field name="name">user.dashboard.tree</field>
+    <field name="model">asterisk_plus.user_dashboard</field>
+    <field name="arch" type="xml">
+        <tree>
+            <field name="name"/>
+            <field name="user_id"/>
+            <field name="is_active"/>
+            <field name="is_admin_dashboard"/>
+        </tree>
+    </field>
+</record>
+
+<record id="view_user_dashboard_form" model="ir.ui.view">
+    <field name="name">user.dashboard.form</field>
+    <field name="model">asterisk_plus.user_dashboard</field>
+    <field name="arch" type="xml">
+        <form>
+            <sheet>
+                <group>
+                    <field name="name"/>
+                    <field name="user_id"/>
+                    <field name="is_active"/>
+                    <field name="is_admin_dashboard"/>
+                    <field name="config" widget="json_widget"/>
+                </group>
+            </sheet>
+        </form>
+    </field>
+</record>
+
+<record id="action_user_dashboard" model="ir.actions.act_window">
+    <field name="name">User Dashboards</field>
+    <field name="res_model">asterisk_plus.user_dashboard</field>
+    <field name="view_mode">tree,form</field>
+</record>
+
+<!-- Add to admin menu -->
+<!-- <menuitem id="menu_user_dashboards"
+          name="User Dashboards"
+          parent="asterisk_dashboard_menu"
+          action="action_user_dashboard"
+          sequence="10"/> -->
+    </odoo>

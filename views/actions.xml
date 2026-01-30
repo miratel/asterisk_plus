@@ -1,0 +1,14 @@
+<odoo>
+<record id="action_my_dashboard" model="ir.actions.client">
+    <field name="name">My Dashboard</field>
+    <field name="tag">user_dashboard</field>
+    <field name="params">{'dashboard_id': user.get_user_dashboard().id}</field>
+</record>
+
+<!-- Add to user menu -->
+<menuitem id="menu_my_dashboard"
+          name="My Dashboard"
+          parent="asterisk_dashboard_menu"
+          action="action_my_dashboard"
+          sequence="1"/>
+    </odoo>
