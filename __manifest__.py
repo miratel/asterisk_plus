@@ -40,6 +40,7 @@
         'views/settings.xml',
         'views/recording.xml',
         'views/res_users.xml',
+        'wizard/cfw.xml',
         'views/user.xml',
         'views/res_partner.xml',
         'views/call.xml',
@@ -56,7 +57,6 @@
         'wizard/set_notes.xml',
         'wizard/call.xml',
         'wizard/set_channel_transport_wizard.xml',
-        'wizard/cfw.xml',
         'wizard/spy_mode.xml',
         # Reports
         'reports/reports.xml',
